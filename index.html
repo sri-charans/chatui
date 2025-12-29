@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Chat UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #ece5dd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.chat-box {
+  width: 360px;
+  height: 600px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+ 
+.chat-header {
+  background: #075e54;
+  color: #fff;
+  padding: 14px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+ 
+.chat-body {
+  flex: 1;
+  padding: 12px;
+  background: #ece5dd;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.left {
+  background: #fff;
+  align-self: flex-start;
+}
+
+.right {
+  background: #dcf8c6;
+  align-self: flex-end;
+}
+
+ 
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: #f0f0f0;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 50%;
+  background: #075e54;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-box">
+  <div class="chat-header">
+    <span>Friend</span>
+    <span>⋮</span>
+  </div>
+
+  <div id="chatBody" class="chat-body">
+    <div class="msg left">Hello!</div>
+    <div class="msg right">Hi there 👋</div>
+  </div>
+
+  <div class="chat-input">
+    <input id="msg" type="text" placeholder="Type a message" />
+    <button onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+function send() {
+  const input = document.getElementById("msg");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const div = document.createElement("div");
+  div.className = "msg right";
+  div.textContent = text;
+
+  const chat = document.getElementById("chatBody");
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
